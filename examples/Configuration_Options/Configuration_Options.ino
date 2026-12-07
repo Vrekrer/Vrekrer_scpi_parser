@@ -191,6 +191,19 @@ void setup() {
 
   Serial.begin(9600);
   while (!Serial) {;}
+
+  /*
+  const SCPI_Parser::SetupErrors& SCPI_Parser::GetSetupErrors()
+  Returns the errors found while registering commands, so the sketch can
+  check its configuration without reading the debug output.
+  */
+  const SCPI_Parser::SetupErrors& errors = my_instrument.GetSetupErrors();
+  if (errors.token_overflow) Serial.println(F("Increase SCPI_MAX_TOKENS"));
+  if (errors.command_overflow) Serial.println(F("Increase SCPI_MAX_COMMANDS"));
+  if (errors.branch_overflow) Serial.println(F("Increase SCPI_ARRAY_SIZE"));
+  if (errors.special_command_overflow) {
+    Serial.println(F("Increase SCPI_MAX_SPECIAL_COMMANDS"));
+  }
   
   /*
   void SCPI_Parser::PrintDebugInfo(Stream &interface)

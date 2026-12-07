@@ -13,6 +13,7 @@ SetErrorHandler	KEYWORD2
 Execute	KEYWORD2
 ProcessInput	KEYWORD2
 PrintDebugInfo	KEYWORD2
+GetSetupErrors	KEYWORD2
 Append	KEYWORD2
 Pop	KEYWORD2
 First	KEYWORD2
@@ -25,6 +26,7 @@ SCPI_C	KEYWORD3
 SCPI_Parameters	KEYWORD3
 SCPI_P	KEYWORD3
 ErrorCode	KEYWORD3
+SetupErrors	KEYWORD3
 
 # Constants (LITERAL1)
 NoError	LITERAL1

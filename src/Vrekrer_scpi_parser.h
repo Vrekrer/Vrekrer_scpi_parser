@@ -173,6 +173,20 @@ class SCPI_Parser {
                               SCPI_special_caller_t caller);
   #endif
 
+  /// Errors found while registering commands.
+  struct SetupErrors {
+    ///Command storage overflow error (SCPI_MAX_COMMANDS)
+    bool command_overflow = false;
+    ///Token storage overflow error (SCPI_MAX_TOKENS)
+    bool token_overflow = false;
+    ///Branch (SCPI_Commands) storage overflow error (SCPI_ARRAY_SIZE)
+    bool branch_overflow = false;
+    ///Special command storage overflow error (SCPI_MAX_SPECIAL_COMMANDS)
+    bool special_command_overflow = false;
+  };
+  /// Returns the errors found while registering commands.
+  const SetupErrors& GetSetupErrors() const { return setup_errors; }
+
  protected:
   //Length of the message buffer.
   const uint8_t buffer_length = SCPI_BUFFER_LENGTH;
@@ -181,16 +195,7 @@ class SCPI_Parser {
   //Max number of registered commands.
   const uint8_t max_commands = SCPI_MAX_COMMANDS;
   //Internal errors container
-  struct internal_errors {
-    //Command storage overflow error
-    bool command_overflow = false;
-    //Token storage overflow error
-    bool token_overflow = false;
-    //Branch (SCPI_Commands) storage overflow error
-    bool branch_overflow = false;
-    //Special command storage overflow error
-    bool special_command_overflow = false;
-  } setup_errors;
+  SetupErrors setup_errors;
   //Add a token to the tokens' storage
   void AddToken_(char* token);
   struct CommandCode {
