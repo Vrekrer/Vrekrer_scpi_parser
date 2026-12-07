@@ -147,6 +147,11 @@ void setup() {
   /*
   You can change the hash constants before registering commands to resolve
   collisions. Use prime numbers that fit in SCPI_HASH_TYPE.
+
+  Keep hash_magic_number larger than the number of tokens. Otherwise some
+  commands get the same hash, even with a 32 bit SCPI_HASH_TYPE. For example,
+  with the default of 37, a command made of tokens 1 and 38 (as numbered by
+  PrintDebugInfo) has the same hash as one made of tokens 2 and 1.
   */
   my_instrument.hash_magic_number = 37; //Default value = 37
   my_instrument.hash_magic_offset = 7;  //Default value = 7
