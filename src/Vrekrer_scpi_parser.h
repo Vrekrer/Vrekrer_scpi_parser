@@ -10,6 +10,9 @@ Header file.
 
 
 /// Maximum number of keywords in a command path and parameters in a message.
+#ifdef SCPI_ARRAY_SYZE
+  #error "SCPI_ARRAY_SYZE was renamed to SCPI_ARRAY_SIZE in v0.6.0. Define SCPI_ARRAY_SIZE instead."
+#endif
 #ifndef SCPI_ARRAY_SIZE
   #define SCPI_ARRAY_SIZE 6
 #endif
