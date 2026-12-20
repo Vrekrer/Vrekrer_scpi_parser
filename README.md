@@ -5,7 +5,7 @@ A simple [SCPI](https://en.wikipedia.org/wiki/Standard_Commands_for_Programmable
 - Small memory footprint, implemented for reduced RAM usage.
 - Minimal, clean code API.
 - Can process char* strings or input from any [Stream](https://www.arduino.cc/reference/en/language/functions/communication/stream/) interface like [Serial](https://www.arduino.cc/reference/en/language/functions/communication/serial) or [Ethernet](https://www.arduino.cc/en/Reference/Ethernet).
-- Flash strings ([F() macro](https://www.arduino.cc/reference/en/language/variables/utilities/progmem/#_the_f_macro)) support for lower RAM usage.
+- Flash strings ([F() macro](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM/)) support for lower RAM usage.
 - Automatic `Stream` communication errors handling (timeout, buffer overflow)
 
 
